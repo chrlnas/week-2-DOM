@@ -35,9 +35,15 @@
     renderCount();
   });
 
-  // TODO 1: make #down subtract 1, and #reset set count back to 0.
-  //         Two listeners. Each one is two lines: change count, call renderCount().
+document.querySelector("#down").addEventListener("click", () => {
+  count = count - 1;
+  renderCount();
+});
 
+document.querySelector("#reset").addEventListener("click", () => {
+  count = 0; 
+  renderCount();
+});
 
   renderCount();   // draw the starting value
 
@@ -74,13 +80,11 @@
       const removeBtn = document.createElement("button");
       removeBtn.textContent = "Remove";
 
-      // TODO 2: when removeBtn is clicked, remove THIS skill from the array,
-      //         then call render() again. Two steps inside the handler:
-      //           const position = skills.indexOf(skill);
-      //           skills.splice(position, 1);
-      //         The listener must be attached here, inside render — the button
-      //         does not exist anywhere else.
-
+      removeBtn.addEventListener("click", () => {
+        const position = skills.indexOf(skill);
+        skills.splice(position, 1); 
+        render();
+      });
 
       li.append(removeBtn);
       list.append(li);                         // 4. attach
@@ -88,17 +92,18 @@
   }
 
   form.addEventListener("submit", (event) => {
-    // TODO 3: five lines, in this order:
-    //   1. event.preventDefault()          <- stay on this page
-    //   2. read field.value.trim() into a const called text
-    //   3. if (!text) return;              <- ignore an empty submit
-    //   4. push text onto skills, then call render()
-    //   5. set field.value back to ""      <- ready for the next entry
+    event.preventDefault();
+    const text = field.value.trim();
+    if (!text) return;
+    skills.push(text);
+    render();
+    field.value = "";
   });
 
-  // TODO 4: when #clearAll is clicked, empty the array (skills.length = 0)
-  //         and call render(). render() already handles the empty state.
-
+  document.querySelector("#clearAll").addEventListener("click", () => {
+    skills.length = 0; 
+    render();
+  })
 
   render();   // draw the starting list
 
@@ -107,7 +112,8 @@
   const nameField = document.querySelector("#nameField");
   const out       = document.querySelector("#count");
 
-  // TODO 5: on "input", put `${n} characters` into out.textContent, where n is
-  //         the length of what is in the box. Get it from event.target.value.
-  //         Stretch goal (exercise 3): say "1 character", not "1 characters".
+  nameField.addEventListener("input", (event) => {
+    const n = event.target.value.length; 
+    out.textContent = `${n} characters`;
+  });
 }
